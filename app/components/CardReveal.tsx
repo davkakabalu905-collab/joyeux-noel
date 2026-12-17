@@ -225,11 +225,12 @@ export default function CardReveal({
         className="confetti-layer"
         aria-hidden="true"
       />
-      <div className="carte-finale" style={{ backgroundImage: `url(${withBase("/images/carte-noel.webp")})` }}>
+      <div className="carte-finale carte-papier-a4">
         <div className="carte-contenu">
-          <p className="destinataire">Pour {carte.to}</p>
+          <p className="carte-en-tete">Joyeux Noël &amp; Bonne Année 2027</p>
+          <p className="destinataire">Pour {carte.to},</p>
           <p className="message">{carte.message}</p>
-          <p className="expediteur">{carte.from}</p>
+          <p className="expediteur">— {carte.from}</p>
         </div>
       </div>
       <div className="actions-carte">

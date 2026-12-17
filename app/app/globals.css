@@ -695,6 +695,70 @@ p { margin: 0; }
   gap: 0.7rem;
 }
 
+/* ---------- papier A4 réaliste ---------- */
+.carte-papier-a4 {
+  background: linear-gradient(165deg, #fffdf9 0%, #f8efe0 100%) !important;
+  color: #2b120e !important;
+  aspect-ratio: 210 / 297;
+  width: min(460px, 92vw);
+  min-height: 460px;
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+  border-radius: 6px;
+  border: 1px solid #e6d5b8;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 10px #fffdf9,
+    inset 0 0 0 11.5px rgba(212, 168, 83, 0.55);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform-origin: top center;
+  animation: papierDeplie 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.carte-papier-a4 .carte-contenu {
+  position: static;
+  background: none;
+  padding: 0;
+  color: #2b120e;
+  text-shadow: none;
+  text-align: left;
+}
+.carte-papier-a4 .carte-en-tete {
+  font-family: var(--police-serif), serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9b6b1e;
+  text-align: center;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(212, 168, 83, 0.45);
+}
+.carte-papier-a4 .destinataire {
+  font-family: var(--police-serif), serif;
+  font-size: 1.35rem;
+  color: #6e1318;
+  margin-bottom: 1rem;
+}
+.carte-papier-a4 .message {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #2b120e;
+  margin-bottom: 1.6rem;
+}
+.carte-papier-a4 .expediteur {
+  font-family: var(--police-serif), serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: #6e1318;
+  text-align: right;
+}
+@keyframes papierDeplie {
+  0% { opacity: 0; transform: perspective(900px) rotateX(-38deg) translateY(45px) scale(0.9); }
+  100% { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
+}
+
 /* ---------- confettis de Noël ---------- */
 .confetti-layer {
   position: fixed;
