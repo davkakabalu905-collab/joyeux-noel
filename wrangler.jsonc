@@ -1,0 +1,9 @@
+{
+  "name": "meilleurs",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "app/out",
+    "binding": "ASSETS"
+  }
+}

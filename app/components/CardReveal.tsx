@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { getCard, getCardFromQuery, dbEnabled, type CardData } from "@/lib/cards";
+import { getCard, getCardByShortId, getCardFromQuery, dbEnabled, type CardData } from "@/lib/cards";
 import { withBase } from "@/lib/config";
 
 type Etat = "chargement" | "introuvable" | "enveloppe" | "ouverture" | "carte";
@@ -107,6 +107,24 @@ export default function CardReveal({
     if (carte) return;
     if (!carteId) {
       const params = new URLSearchParams(window.location.search);
+      const shortId = params.get("id");
+      if (shortId) {
+        let vivant = true;
+        getCardByShortId(shortId)
+          .then((c) => {
+            if (!vivant) return;
+            if (c) {
+              setCarte(c);
+              setEtat("enveloppe");
+            } else {
+              setEtat("introuvable");
+            }
+          })
+          .catch(() => vivant && setEtat("introuvable"));
+        return () => {
+          vivant = false;
+        };
+      }
       const decoded = getCardFromQuery(params.get("d"));
       if (decoded) {
         setCarte(decoded);

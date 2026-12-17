@@ -127,7 +127,35 @@ export function buildLink(data: CardData): string {
 }
 
 export async function createCard(data: CardData): Promise<string> {
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  try {
+    const res = await fetch(`${base}/api/cards`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    if (res.ok) {
+      const json = (await res.json()) as { id?: string };
+      if (json.id) {
+        saveCardLocally(data);
+        return `${origin}${base}/carte/lien/?id=${json.id}`;
+      }
+    }
+  } catch {}
   return buildLink(data);
+}
+
+export async function getCardByShortId(id: string): Promise<CardData | null> {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  try {
+    const res = await fetch(`${base}/api/cards?id=${encodeURIComponent(id)}`);
+    if (res.ok) {
+      const data = (await res.json()) as CardData;
+      if (data && data.from && data.to && data.message) return data;
+    }
+  } catch {}
+  return getCard(id);
 }
 
 export async function getCard(id: string): Promise<CardData | null> {
