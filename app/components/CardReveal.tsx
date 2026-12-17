@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { getCard, dbEnabled, type CardData } from "@/lib/cards";
+import { getCard, getCardFromQuery, dbEnabled, type CardData } from "@/lib/cards";
 import { withBase } from "@/lib/config";
 
 type Etat = "chargement" | "introuvable" | "enveloppe" | "ouverture" | "carte";
@@ -21,7 +21,18 @@ export default function CardReveal({
   const minuterie = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (carte || !carteId) return;
+    if (carte) return;
+    if (!carteId) {
+      const params = new URLSearchParams(window.location.search);
+      const decoded = getCardFromQuery(params.get("d"));
+      if (decoded) {
+        setCarte(decoded);
+        setEtat("enveloppe");
+      } else {
+        setEtat("introuvable");
+      }
+      return;
+    }
     let vivant = true;
     getCard(carteId)
       .then((c) => {
@@ -135,7 +146,7 @@ export default function CardReveal({
           </svg>
           Partager cette carte
         </a>
-        <Link className="btn-or" href={`${withBase("/creer/")}`}>
+        <Link className="btn-or" href={withBase("/")}>
           Écrire un message pour un proche
         </Link>
       </div>

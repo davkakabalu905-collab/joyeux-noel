@@ -22,9 +22,6 @@ export default function Accueil() {
             quelques secondes une carte de vœux personnalisée et envoyez-la à
             ceux qui comptent pour vous, où qu&apos;ils soient.
           </p>
-          <Link href={`${withBase("/creer/")}?cat=amis`} className="btn">
-            Commencer maintenant
-          </Link>
         </div>
       </section>
 
