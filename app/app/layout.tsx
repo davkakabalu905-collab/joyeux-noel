@@ -21,6 +21,9 @@ export const metadata: Metadata = {
   title: "Étoile de Noël — La magie du partage",
   description:
     "Créez une carte de vœux de Noël personnalisée et envoyez-la à vos proches grâce à un simple lien.",
+  icons: {
+    icon: `${BASE_PATH}/images/amis.webp`,
+  },
   openGraph: {
     title: "Étoile de Noël — La magie du partage",
     description:
