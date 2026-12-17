@@ -27,14 +27,14 @@ export const metadata: Metadata = {
       "Créez une carte de Noël personnalisée et envoyez-la à vos proches en un simple lien.",
     type: "website",
     locale: "fr_FR",
-    images: [{ url: `${BASE_PATH}/images/og-image.jpg`, width: 1200, height: 630 }],
+    images: [{ url: `${BASE_PATH}/images/enveloppe.webp`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "LUBUM NOËL — La magie du partage",
     description:
       "Créez une carte de Noël personnalisée et envoyez-la à vos proches en un simple lien.",
-    images: [`${BASE_PATH}/images/og-image.jpg`],
+    images: [`${BASE_PATH}/images/enveloppe.webp`],
   },
 };
 

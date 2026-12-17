@@ -695,6 +695,33 @@ p { margin: 0; }
   gap: 0.7rem;
 }
 
+/* ---------- confettis de Noël ---------- */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 50;
+}
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  left: calc(var(--i) * 5.6% + 2%);
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--or-clair);
+  opacity: 0;
+  animation: confettiTombe 3.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  animation-delay: calc((var(--i) % 6) * 0.14s);
+}
+.confetti-piece:nth-child(3n) { background: #e63946; border-radius: 999px; }
+.confetti-piece:nth-child(3n + 1) { background: #fff8f0; width: 7px; height: 7px; }
+@keyframes confettiTombe {
+  0% { opacity: 0.95; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(100vh) rotate(540deg); }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 640px) {
   .site-nav { padding: 1.1rem 1.2rem; }

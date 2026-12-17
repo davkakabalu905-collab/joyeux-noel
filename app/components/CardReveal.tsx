@@ -57,8 +57,46 @@ export default function CardReveal({
     []
   );
 
+  function jouerMusiqueNoel() {
+    try {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      // Mélodie douce "We Wish You a Merry Christmas" (fréquences en Hz, durée en s)
+      const notes: [number, number][] = [
+        [392, 0.25], [523.25, 0.25], [523.25, 0.14], [587.33, 0.14],
+        [523.25, 0.14], [493.88, 0.14], [440, 0.25], [440, 0.25],
+        [440, 0.25], [587.33, 0.25], [587.33, 0.14], [659.25, 0.14],
+        [587.33, 0.14], [523.25, 0.14], [493.88, 0.25], [392, 0.25],
+        [392, 0.25], [659.25, 0.25], [659.25, 0.14], [698.46, 0.14],
+        [659.25, 0.14], [587.33, 0.14], [523.25, 0.25], [440, 0.25],
+        [392, 0.14], [392, 0.14], [440, 0.25], [587.33, 0.25],
+        [493.88, 0.25], [523.25, 0.55],
+      ];
+      let t = ctx.currentTime + 0.05;
+      for (const [freq, dur] of notes) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(0.12, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+        t += dur + 0.04;
+      }
+    } catch {}
+  }
+
   function ouvrir() {
     if (etat !== "enveloppe") return;
+    jouerMusiqueNoel();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setEtat("carte");
       return;
@@ -119,6 +157,11 @@ export default function CardReveal({
 
   return (
     <main className="scene">
+      <div className="confetti-layer" aria-hidden="true">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <span key={i} className="confetti-piece" style={{ ["--i" as string]: i }} />
+        ))}
+      </div>
       <div className="carte-finale" style={{ backgroundImage: `url(${withBase("/images/carte-noel.webp")})` }}>
         <div className="carte-contenu">
           <p className="destinataire">Pour {carte.to}</p>

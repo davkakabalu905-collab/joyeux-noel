@@ -64,8 +64,28 @@ function saveCardLocally(data: CardData): string {
 
 /* ---------- Mode "lien" + localStorage (2 semaines) ---------- */
 
+const CAT_TO_CODE: Record<CategoryId, string> = {
+  amour: "a",
+  parents: "p",
+  amis: "m",
+  collegues: "c",
+};
+
+const CODE_TO_CAT: Record<string, CategoryId> = {
+  a: "amour",
+  p: "parents",
+  m: "amis",
+  c: "collegues",
+};
+
 function encodeCard(data: CardData): string {
-  const json = JSON.stringify(data);
+  const compact = [
+    CAT_TO_CODE[data.category] ?? "a",
+    data.from,
+    data.to,
+    data.message,
+  ];
+  const json = JSON.stringify(compact);
   const b64 = btoa(unescape(encodeURIComponent(json)));
   return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
@@ -76,6 +96,15 @@ function decodeCard(payload: string): CardData | null {
     while (b64.length % 4) b64 += "=";
     const json = decodeURIComponent(escape(atob(b64)));
     const raw = JSON.parse(json);
+    if (Array.isArray(raw) && raw.length >= 4) {
+      const category = CODE_TO_CAT[String(raw[0])] ?? "amour";
+      return {
+        category,
+        from: String(raw[1]),
+        to: String(raw[2]),
+        message: String(raw[3]),
+      };
+    }
     if (
       typeof raw.category !== "string" ||
       typeof raw.from !== "string" ||
