@@ -19,6 +19,89 @@ export default function CardReveal({
     carteInitiale ? "enveloppe" : "chargement"
   );
   const minuterie = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    if (etat !== "carte") return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animId = 0;
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    type Particle = {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      alpha: number;
+      color: string;
+      size: number;
+    };
+    const colors = ["#ffd166", "#ffbe0b", "#fb5607", "#ff006e", "#ffffff", "#8ecae6"];
+    const particles: Particle[] = [];
+
+    const burst = (cx: number, cy: number) => {
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.2;
+        const speed = 1.8 + Math.random() * 4.5;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          size: 2 + Math.random() * 2.5,
+        });
+      }
+    };
+
+    burst(canvas.width * 0.25, canvas.height * 0.3);
+    burst(canvas.width * 0.75, canvas.height * 0.28);
+    const interval = setInterval(() => {
+      burst(
+        canvas.width * (0.15 + Math.random() * 0.7),
+        canvas.height * (0.15 + Math.random() * 0.35)
+      );
+    }, 1100);
+
+    const loop = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.05;
+        p.alpha -= 0.014;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      animId = requestAnimationFrame(loop);
+    };
+    animId = requestAnimationFrame(loop);
+
+    return () => {
+      clearInterval(interval);
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", resize);
+    };
+  }, [etat]);
 
   useEffect(() => {
     if (carte) return;
@@ -157,11 +240,11 @@ export default function CardReveal({
 
   return (
     <main className="scene">
-      <div className="confetti-layer" aria-hidden="true">
-        {Array.from({ length: 18 }).map((_, i) => (
-          <span key={i} className="confetti-piece" style={{ ["--i" as string]: i }} />
-        ))}
-      </div>
+      <canvas
+        ref={canvasRef}
+        className="confetti-layer"
+        aria-hidden="true"
+      />
       <div className="carte-finale" style={{ backgroundImage: `url(${withBase("/images/carte-noel.webp")})` }}>
         <div className="carte-contenu">
           <p className="destinataire">Pour {carte.to}</p>

@@ -75,7 +75,7 @@ export default function Accueil() {
         <div className="contenu-limite">
           <h2>« La magie du partage »</h2>
           <p>
-            Née à Lubumbashi, LUBUM NOËL célèbre ce qui compte vraiment pendant
+            Née pour célébrer ce qui compte vraiment pendant
             les fêtes : les liens qui nous unissent. Pas d&apos;inscription, pas
             de publicité — juste un mot écrit avec le cœur, glissé dans une
             enveloppe numérique, et remis à la personne qui mérite de le lire.

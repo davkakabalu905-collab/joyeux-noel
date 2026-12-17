@@ -18,11 +18,11 @@ const sans = Poppins({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  title: "LUBUM NOËL — La magie du partage",
+  title: "Étoile de Noël — La magie du partage",
   description:
-    "Créez une carte de vœux de Noël personnalisée et envoyez-la à vos proches grâce à un simple lien. Née à Lubumbashi, pour partager la magie de Noël.",
+    "Créez une carte de vœux de Noël personnalisée et envoyez-la à vos proches grâce à un simple lien.",
   openGraph: {
-    title: "LUBUM NOËL — La magie du partage",
+    title: "Étoile de Noël — La magie du partage",
     description:
       "Créez une carte de Noël personnalisée et envoyez-la à vos proches en un simple lien.",
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "LUBUM NOËL — La magie du partage",
+    title: "Étoile de Noël — La magie du partage",
     description:
       "Créez une carte de Noël personnalisée et envoyez-la à vos proches en un simple lien.",
     images: [`${BASE_PATH}/images/enveloppe.webp`],
