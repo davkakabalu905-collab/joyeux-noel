@@ -15,7 +15,7 @@ export default function Accueil() {
         }}
       >
         <div className="hero-contenu">
-          <h1>Joyeux Noël !</h1>
+          <h1>Joyeux Noël et Bonne Année 2027 !</h1>
           <p className="slogan">Un petit mot, un grand bonheur…</p>
           <p className="hero-texte">
             Offrez plus qu&apos;un cadeau : offrez une émotion. Créez en

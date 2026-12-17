@@ -177,7 +177,7 @@ export default function CardReveal({
     return (
       <main className="scene">
         <div className="scene-intro">
-          <h1>Tu as reçu une surprise de Noël !</h1>
+          <h1>Tu as reçu une surprise de Noël et du Nouvel An 2027 !</h1>
           <p>
             {dbEnabled
               ? `${carte.from} t'a envoyé quelque chose de spécial.`
