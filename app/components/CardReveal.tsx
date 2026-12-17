@@ -225,18 +225,6 @@ export default function CardReveal({
         className="confetti-layer"
         aria-hidden="true"
       />
-      <iframe
-        src="https://www.youtube.com/embed/4WKT1Z_u4K4?autoplay=1&loop=1&playlist=4WKT1Z_u4K4"
-        title="Musique de Noël et Nouvel An 2027"
-        allow="autoplay; encrypted-media"
-        style={{
-          position: "fixed",
-          width: "1px",
-          height: "1px",
-          opacity: 0,
-          pointerEvents: "none",
-        }}
-      />
       <div className="carte-finale" style={{ backgroundImage: `url(${withBase("/images/carte-noel.webp")})` }}>
         <div className="carte-contenu">
           <p className="destinataire">Pour {carte.to}</p>
@@ -268,6 +256,18 @@ export default function CardReveal({
           Écrire un message pour un proche
         </Link>
       </div>
+      <iframe
+        src="https://www.youtube.com/embed/4WKT1Z_u4K4?autoplay=1&loop=1&playlist=4WKT1Z_u4K4"
+        title="Musique de Noël et Nouvel An 2027"
+        allow="autoplay; encrypted-media"
+        style={{
+          width: "min(420px, 100%)",
+          height: "80px",
+          border: "none",
+          borderRadius: "12px",
+          marginTop: "1rem",
+        }}
+      />
     </main>
   );
 }
