@@ -26,13 +26,19 @@ export function BackgroundMusic() {
         tryPlay();
       }
       window.removeEventListener("pointerdown", onFirstInteract);
+      window.removeEventListener("touchstart", onFirstInteract);
+      window.removeEventListener("scroll", onFirstInteract);
       window.removeEventListener("keydown", onFirstInteract);
     };
 
     window.addEventListener("pointerdown", onFirstInteract);
+    window.addEventListener("touchstart", onFirstInteract, { passive: true });
+    window.addEventListener("scroll", onFirstInteract, { passive: true });
     window.addEventListener("keydown", onFirstInteract);
     return () => {
       window.removeEventListener("pointerdown", onFirstInteract);
+      window.removeEventListener("touchstart", onFirstInteract);
+      window.removeEventListener("scroll", onFirstInteract);
       window.removeEventListener("keydown", onFirstInteract);
     };
   }, []);
