@@ -10,7 +10,7 @@ export default function Accueil() {
         className="hero"
         style={{
           backgroundImage: `linear-gradient(180deg, rgba(30,8,6,0.28), rgba(30,8,6,0.6)), url(${withBase(
-            "/images/hero.png"
+            "/images/hero.jpg"
           )})`,
         }}
       >

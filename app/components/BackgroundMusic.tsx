@@ -57,7 +57,7 @@ export function BackgroundMusic() {
         ref={audioRef}
         src={withBase("/music/first-noel.mp3")}
         loop
-        preload="auto"
+        preload="metadata"
       />
       <button
         type="button"
