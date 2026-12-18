@@ -14,7 +14,7 @@ export const CATEGORIES: Category[] = [
     id: "amour",
     label: "Amour",
     target: "Pour ta moitié",
-    image: "/images/amour.webp",
+    image: "/images/amour.jpg",
     alt: "Un couple échangeant un cadeau de Noël",
     message:
       "Mon amour, à toi qui illumines chacun de mes jours : en cette fête de Noël et à l'aube de la nouvelle année 2027, je veux que tu saches que le plus beau des cadeaux, c'est toi. Joyeux Noël et Bonne Année 2027, mon cœur.",
@@ -23,7 +23,7 @@ export const CATEGORIES: Category[] = [
     id: "parents",
     label: "Parents",
     target: "Pour papa et maman",
-    image: "/images/parents.webp",
+    image: "/images/parents.jpg",
     alt: "Des parents souriants devant le sapin de Noël",
     message:
       "Chers Papa et Maman, rien de ce que je suis ne serait possible sans vous. Recevez tout l'amour que vous m'avez donné depuis toujours. Joyeux Noël et Bonne Année 2027 à vous deux, que la paix, la santé et la joie ne vous quittent jamais.",
@@ -32,7 +32,7 @@ export const CATEGORIES: Category[] = [
     id: "amis",
     label: "Amis",
     target: "Pour tes amis et proches",
-    image: "/images/amis.webp",
+    image: "/images/amis.jpg",
     alt: "Un groupe d'amis en fête pour Noël",
     message:
       "À toi, complice de toutes mes joies : que ce Noël et cette nouvelle année 2027 t'apportent la santé, la réussite et des rires sans fin. Joyeux Noël et Bonne Année 2027 à toi et à toute ta famille !",

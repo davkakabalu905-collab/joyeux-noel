@@ -208,7 +208,7 @@ export default function CardReveal({
           onClick={ouvrir}
           aria-label="Ouvrir l'enveloppe"
         >
-          <img src={withBase("/images/enveloppe.webp")} alt="Enveloppe de Noël scellée de cire dorée" />
+          <img src={withBase("/images/envelopp.jpg")} alt="Enveloppe de Noël scellée de cire dorée" />
           <span className="sceau" aria-hidden="true" />
           {etat === "enveloppe" && (
             <span className="indice">Touchez l&apos;enveloppe pour ouvrir ✦</span>

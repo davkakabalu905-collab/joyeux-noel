@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description:
     "Créez une carte de vœux de Noël personnalisée et envoyez-la à vos proches grâce à un simple lien.",
   icons: {
-    icon: `${BASE_PATH}/images/amis.webp`,
+    icon: `${BASE_PATH}/images/amis.jpg`,
   },
   openGraph: {
     title: "Étoile de Noël — La magie du partage",
@@ -31,14 +31,14 @@ export const metadata: Metadata = {
       "Créez une carte de Noël personnalisée et envoyez-la à vos proches en un simple lien.",
     type: "website",
     locale: "fr_FR",
-    images: [{ url: `${BASE_PATH}/images/enveloppe.webp`, width: 1200, height: 630 }],
+    images: [{ url: `${BASE_PATH}/images/envelopp.jpg`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Étoile de Noël — La magie du partage",
     description:
       "Créez une carte de Noël personnalisée et envoyez-la à vos proches en un simple lien.",
-    images: [`${BASE_PATH}/images/enveloppe.webp`],
+    images: [`${BASE_PATH}/images/envelopp.jpg`],
   },
 };
 
